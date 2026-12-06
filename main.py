@@ -5,9 +5,30 @@ Entry point: run this file. Ties together api_client, cache_manager,
 and converter into an interactive CLI menu.
 """
 
+import os
 import api_client
 import cache_manager
 import converter
+
+
+def clear_screen():
+    """
+    Attempts to clear the terminal screen for a cleaner look.
+    Safe no-op if the terminal doesn't support it (e.g. some
+    Acode/Termux configurations).
+    """
+    try:
+        os.system("cls" if os.name == "nt" else "clear")
+    except Exception:
+        pass
+
+
+def format_number(value):
+    """
+    Formats a number with thousands separators and 2 decimal places.
+    e.g. 12345.6 -> "12,345.60"
+    """
+    return f"{value:,.2f}"
 
 
 def get_rates():
@@ -36,48 +57,65 @@ def get_rates():
     return None
 
 
+def print_banner():
+    print("\n" + "=" * 55)
+    print("     CURRENCY CONVERTER & EXCHANGE RATE DASHBOARD")
+    print("=" * 55)
+
+
 def print_menu():
-    print("\n===== Currency Converter & Exchange Rate Dashboard =====")
-    print("1. Convert currency")
-    print("2. View all supported currency codes")
-    print("3. Refresh exchange rates")
-    print("4. Exit")
+    print_banner()
+    print("  1. Convert currency")
+    print("  2. View all supported currency codes")
+    print("  3. Refresh exchange rates")
+    print("  4. Exit")
+    print("-" * 55)
+
+
+def print_result_box(amount, from_code, to_code, result, rate_data):
+    width = 45
+    print("\n" + "+" + "-" * width + "+")
+    line1 = f"{format_number(amount)} {from_code.upper()}  ->  {format_number(result)} {to_code.upper()}"
+    print("| " + line1.ljust(width - 1) + "|")
+    print("+" + "-" * width + "+")
+    print(f"Source: {rate_data['source'].upper()}  |  Last updated: {rate_data['last_update']}")
 
 
 def handle_convert(rate_data):
-    amount_str = input("Enter amount: ").strip()
-    if not converter.is_valid_amount(amount_str):
-        print("Invalid amount. Please enter a positive number.")
-        return
-
-    from_code = input("Convert from (e.g. USD): ").strip()
-    to_code = input("Convert to (e.g. INR): ").strip()
-
     rates = rate_data["rates"]
 
-    if not converter.is_valid_currency_code(from_code, rates):
-        print(f"'{from_code}' is not a recognized currency code.")
-        return
-    if not converter.is_valid_currency_code(to_code, rates):
-        print(f"'{to_code}' is not a recognized currency code.")
-        return
+    while True:
+        amount_str = input("Enter amount: ").strip()
+        if not converter.is_valid_amount(amount_str):
+            print("Invalid amount. Please enter a positive number. Try again.")
+            continue
 
-    amount = float(amount_str)
-    result = converter.convert_currency(amount, from_code, to_code, rates)
+        from_code = input("Convert from (e.g. USD): ").strip()
+        if not converter.is_valid_currency_code(from_code, rates):
+            print(f"'{from_code}' is not a recognized currency code. Try again.")
+            continue
 
-    print(f"\n{amount} {from_code.upper()} = {result} {to_code.upper()}")
-    print(f"(Rates source: {rate_data['source']}, last updated: {rate_data['last_update']})")
+        to_code = input("Convert to (e.g. INR): ").strip()
+        if not converter.is_valid_currency_code(to_code, rates):
+            print(f"'{to_code}' is not a recognized currency code. Try again.")
+            continue
+
+        amount = float(amount_str)
+        result = converter.convert_currency(amount, from_code, to_code, rates)
+        print_result_box(amount, from_code, to_code, result, rate_data)
+        break
 
 
 def handle_view_codes(rate_data):
     codes = sorted(rate_data["rates"].keys())
     print(f"\nSupported currency codes ({len(codes)} total):")
-    # print in neat rows of 8
     for i in range(0, len(codes), 8):
         print("  ".join(codes[i:i + 8]))
 
 
 def main():
+    clear_screen()
+    print_banner()
     print("Fetching exchange rates, please wait...")
     rate_data = get_rates()
 
