@@ -123,8 +123,6 @@ The program handles the following gracefully, without crashing:
 
 ## Screenshots
 
-Place the screenshot image files inside a folder named `screenshots` in the root of this repository, using the exact file names below. Once uploaded, these images will display automatically here.
-
 ### Program Demo (Menu, Conversion, Currency Codes, Refresh)
 
 ![Program Demo](screenshots/program-demo.png)
