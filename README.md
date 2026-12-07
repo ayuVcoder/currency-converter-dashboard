@@ -86,6 +86,53 @@ The program handles the following gracefully, without crashing:
 - Non-numeric or negative amount input
 - Missing or corrupted cache file
 
+## Screenshots
+
+<!--
+  Add your terminal screenshots below. Steps to do this on GitHub mobile/web:
+  1. Open this README.md file in the GitHub app or website in Edit mode.
+  2. Tap/click inside this section, then use the "Add files" or drag-and-drop
+     image option (GitHub lets you attach an image directly while editing
+     a file, and it auto-generates the markdown line for it).
+  3. Alternatively, upload your screenshot images into an "images" or
+     "screenshots" folder in this repo first, then reference them manually
+     using: ![Description](screenshots/filename.png)
+
+  Recommended screenshots to include:
+  - Main menu
+  - A successful currency conversion (live rates)
+  - Viewing the list of supported currency codes
+  - An example of offline/cached fallback in action
+  - An example of error handling (invalid currency code or invalid amount)
+-->
+
+### Main Menu
+
+
+### Currency Conversion (Live Rates)
+
+
+### Supported Currency Codes
+
+
+### Offline / Cached Fallback
+
+
+### Error Handling Example
+
+
+## Screenshots
+
+Place the screenshot image files inside a folder named `screenshots` in the root of this repository, using the exact file names below. Once uploaded, these images will display automatically here.
+
+### Program Demo (Menu, Conversion, Currency Codes, Refresh)
+
+![Program Demo](screenshots/program-demo.png)
+
+### Error Handling & Offline Cached Fallback
+
+![Error and Offline Demo](screenshots/error-and-offline-demo.png)
+
 ## Author
 
 Ayushman Verma
